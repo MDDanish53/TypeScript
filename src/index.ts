@@ -114,28 +114,262 @@ const errorHandler = (): never => {
 
 type themeMode = "light" | "dark";
 
-const theme: themeMode = "dark"
+const theme: themeMode = "dark";
 
 // -----------------------------------------------------
 
 // classes
 
-class Player {
-  constructor(private height: number,public weight: number, protected power?: number) {}
+// class Player {
+//   public readonly id: string;
+//   constructor(
+//     private height: number,
+//     public weight: number,
+//     protected power?: number
+//   ) {
+//     this.id = String(Math.random() * 100);
+//   }
 
-  getMyHeight() {
-    return this.height;
-  }
-}
+//   // getter function
+//   get getMyHeight(): number {
+//     return this.height;
+//   }
 
-class Cricketer extends Player {
-  constructor(height: number, weight: number, power: number, public special: boolean) {
-    super(height, weight, power);
-  }
+//   // setter function
+//   set changeHeight(val: number) {
+//     this.height = val;
+//   }
+// }
 
-  getMyPower() {
-    return this.power;
-  }}
+// const danish = new Player(23, 56, 32);
+// console.log(danish.getMyHeight)
+// danish.changeHeight = 99;
+// console.log(danish.getMyHeight)
 
-const danish = new Cricketer(34, 21, 894, true);
-console.log(danish.getMyPower())
+// class Cricketer extends Player {
+//   constructor(
+//     height: number,
+//     weight: number,
+//     power: number,
+//     public special: boolean
+//   ) {
+//     super(height, weight, power);
+//   }
+
+//   getMyPower() {
+//     return this.power;
+//   }
+// }
+
+// const danish = new Cricketer(34, 21, 894, true);
+// console.log("Power = ", danish.getMyPower());
+// console.log("Height = ", danish.getMyHeight());
+// console.log("Weight = ", danish.weight);
+// console.log("Is Special = ", danish.special);
+// console.log("Player ID = ", danish.id)
+
+// interface ProductType {
+//   name: string;
+//   category: string;
+//   stock: number;
+//   price: number;
+//   offer?: boolean;
+// }
+
+// interface getId {
+//   getId: () => string;
+// }
+
+// class Product implements ProductType, getId {
+//   private id: string = String(Math.random() * 1000);
+//   constructor(
+//     public name: string,
+//     public category: string,
+//     public stock: number,
+//     public price: number,
+//     public offer: boolean
+//   ) {}
+
+//   getId = () => this.id;
+// }
+
+// const motog96 = new Product("Moto G 96", "Phone", 5, 17999, false);
+// console.log(motog96.getId());
+
+// ---------------------------------------------------------------------------------------
+
+// Type Assertion
+
+// const btn = document.getElementById("btn") as HTMLElement; // Way - 1
+// const btn = <HTMLElement>document.getElementById("btn"); // Way - 2
+// const btn = document.getElementById("btn")!; // Way - 3
+// btn.onclick
+
+// const img = document.getElementById("photo") as HTMLImageElement;
+// const img = document.querySelector("img")!;
+// img.src
+
+// const form = document.getElementById("myForm") as HTMLFormElement;
+// const input = document.querySelector("form > input") as HTMLInputElement;
+// const answer = document.getElementById("answer") as HTMLParagraphElement;
+// const body = document.querySelector("body") as HTMLBodyElement;
+
+// form.onsubmit = (e) => {
+//   e.preventDefault();
+//   const value = Number(input.value);
+//   const h2 = document.createElement("h2");
+//   h2.innerText = String(value + 20);
+//   body.append(h2);
+// }
+
+// interface Person  {
+// [key: string]: string;
+// name: string;
+// email: string;
+// }
+
+// const myObj: Person = {
+//   name: "Mohammad",
+//   email: "mohammad@gmail.com"
+// }
+
+// let key = "name";
+
+// myObj[key as keyof typeof myObj]
+
+// const getName = (): string => myObj["name"] as string
+// const getEmail = (): string => myObj["email"] as string
+
+// const getData = (key: keyof Person): string => {
+//   return myObj[key] as string
+// }
+
+// ----------------------------------------------------------------------------------
+
+// Type Utility
+
+// 1. Partial<Type> - Used to make fields of a type optional in other type
+
+// type User = {
+//   name: string;
+//   email: string;
+// }
+
+// type User2 = Partial<User>
+
+// 2. Required<Type> - Used to make fields of a type required in other type
+
+// type User = {
+//   name?: string;
+//   email: string;
+// }
+
+// type User2 = Required<User>
+
+// 3. ReadOnly<Type> - Used to make properties(fields) of a type readonly in other type
+
+// type User = {
+//   name: string;
+//   email: string;
+// }
+
+// const user: Readonly<User> = {
+//   name: "Danish",
+//   email: "mddanishsiddique472@gmail.com"
+// }
+
+// 4. Record<Keys, Type> - Used to assign same type to multiple keys
+
+// Normal way
+// type User = {
+//   name: string;
+//   email: string;
+//   gender: string;
+// }
+
+// Using Record way
+// type User2 = Record<"name"|"email"|"gender", string>
+
+// Example
+
+// interface UserInfo {
+//   age: number;
+// }
+
+// type UserName = "eren" | "levi" | "mikasa" | "armin";
+
+// const soldiers: Record<UserName, UserInfo> = {
+//   eren: {age: 22},
+//   armin: {age: 20},
+//   levi: {age: 25},
+//   mikasa: {age: 21}
+// }
+
+// 5. Pick<Type, Keys> - Used to pick properties from a type and use them in another type
+
+// type OrderInfo = {
+//   readonly id: string;
+//   user: string;
+//   city: string;
+//   state: string;
+//   country: string;
+//   status: string;
+// };
+
+// type ShippingInfo = Pick<OrderInfo, "city" | "state" | "country">;
+
+// 6. Omit<Type, Keys> - Used to exclude keys from a type and use the remaining ones in another type
+
+// type ShippingInfo = {
+//   city: string;
+//   state: string;
+//   country: string;
+// };
+
+// type NewInfo = Omit<ShippingInfo, "country">;
+
+// 7. Exclude<Type, ExcludeUnion> - Used to exclude data type from the existing data types
+
+// type MyUnion = string | number | boolean;
+// type NewUnion = Exclude<MyUnion, boolean>;
+ 
+// 8. Extract<Type, Union> - Used to includer a selected data type from the existing ones
+// type MyUnion = string | number | boolean;
+// type NewUnion = Extract<MyUnion, number>
+
+// 9. NonNullable<Type> - Used to remove null | undefined from the existing data types
+// type MyUnion = string | boolean | null | number | undefined
+// type NewUnion = NonNullable<MyUnion>
+
+// 10. Parameters<Type> - Used to get the Parameters of a function
+// const myFunc = (a: number, b: number): number => {
+//   return a+b;
+// }
+
+// type Random = Parameters<typeof myFunc>
+
+// 11. ConstructorParameters<Type> - Used to get the Parameters of a class
+// class SampleClass {
+//   constructor(public name: string, public email: string) {}
+// }
+
+// type Random = ConstructorParameters<typeof SampleClass>
+
+// 12. ReturnType<Type> - Used to get the return type of a function
+// const myFunc = (name: string, surname: string): string => {
+//   return name+" "+"surname"; 
+// }
+
+// type funcReturnType = ReturnType<typeof myFunc>
+
+// 13. InstanceType<Type> - Used to get the constructor type of a class in a type which can be used to create objects 
+
+// class SampleClass {
+//   constructor(public name: string, public surname: string) {}
+// }
+// type typeOfClass = InstanceType<typeof SampleClass>
+
+// const user: typeOfClass = {
+//   name: "Mohammad Danish",
+//   surname: "Siddique"
+// }
