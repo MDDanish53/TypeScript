@@ -271,10 +271,10 @@ const theme = "dark";
 // type Random = ConstructorParameters<typeof SampleClass>
 // 12. ReturnType<Type> - Used to get the return type of a function
 // const myFunc = (name: string, surname: string): string => {
-//   return name+" "+"surname"; 
+//   return name+" "+"surname";
 // }
 // type funcReturnType = ReturnType<typeof myFunc>
-// 13. InstanceType<Type> - Used to get the constructor type of a class in a type which can be used to create objects 
+// 13. InstanceType<Type> - Used to get the constructor type of a class in a type which can be used to create objects
 // class SampleClass {
 //   constructor(public name: string, public surname: string) {}
 // }
@@ -283,3 +283,76 @@ const theme = "dark";
 //   name: "Mohammad Danish",
 //   surname: "Siddique"
 // }
+// -------------------------------------------------------------------------------------------------------------------
+// Generics
+// const func = <T>(n: T): T => {
+//   return n;
+// }
+// const num = func(2);
+// const str = func("Danish");
+// type Person = {
+//   name: string;
+//   age: number;
+// }
+// const func = <T>(n: T): T => {
+//   return n;
+// }
+// const person1: Person = {
+//   name: "Mohammad",
+//   age: 21
+// }
+// const ans = func<Person>(person1);
+// const func = <T, U>(n: T, o: U): {n: T, o: U} => {
+//   return {n, o}
+// }
+// const ans = func<number, string>(21, "Mohammad");
+// type Person = {
+//   name: string;
+//   email: string;
+// }
+// type Person2 = {
+//   name: string;
+//   email: string;
+//   age: number;
+// }
+// const user: Person = {
+//   name: "Mohammad",
+//   email: "mohammad@gmail.com"
+// }
+// const user2: Person2 = {
+//   name: "Danish",
+//   email: "danish@gmail.com",
+//   age: 21
+// }
+// const func = <T, U extends T>(m: T, n: U): {m: T, n: U} => {
+//   return {m, n};
+// }
+// const ans = func<Person, Person2>(user, user2);
+// type Person = {
+//   name: string;
+//   age: number;
+// };
+// const users: Person[] = [
+//   {
+//     name: "Mohammad",
+//     age: 23,
+//   },
+//   {
+//     name: "Danish",
+//     age: 56,
+//   },
+//   {
+//     name: "Parker",
+//     age: 23,
+//   },
+// ];
+// const filterByPeoples = <T, U extends keyof T>(
+//   arr: T[],
+//   property: U,
+//   value: T[U]
+// ): T[] => {
+//   return arr.filter((item) => item[property] === value);
+// };
+// const filteredPeopleByName = filterByPeoples(users, "name", "Parker");
+// const filteredPeopleByAge = filterByPeoples(users, "age", 23)
+// console.log(filteredPeopleByAge)
