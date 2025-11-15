@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
-    "rootDir": "./src",
-    "outDir": "./dist",
+    "rootDir": "Basics/src",
+    "outDir": "Basics/dist",
     "module": "none",
     "target": "es6",
     "strict": true,
